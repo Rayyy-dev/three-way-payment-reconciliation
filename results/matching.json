@@ -1,0 +1,62 @@
+{
+  "data": "synthetic",
+  "months": 30,
+  "seeds": [
+    201,
+    230
+  ],
+  "rules": {
+    "same day only": {
+      "auto_precision": 1.0,
+      "auto_recall": 0.5846,
+      "precision_with_suggestions": 0.9976,
+      "recall_with_suggestions": 0.9973,
+      "suggestions_fully_correct": 0.9894,
+      "records_routed": 1.0,
+      "true_exceptions_queued": 1.0,
+      "queued_are_true_exceptions": 0.9959,
+      "exception_kind_correct": 1.0,
+      "counts": {
+        "auto_proposed": 1711,
+        "auto_correct": 1711,
+        "proposed": 2926,
+        "correct": 2919,
+        "reference": 2927,
+        "records": 5777,
+        "records_routed": 5777,
+        "unmatched": 480,
+        "unmatched_queued": 480,
+        "queued": 482,
+        "kind_correct": 480,
+        "suggestions": 658,
+        "suggestions_correct": 651
+      }
+    },
+    "up to three days": {
+      "auto_precision": 1.0,
+      "auto_recall": 0.629,
+      "precision_with_suggestions": 0.9976,
+      "recall_with_suggestions": 0.9973,
+      "suggestions_fully_correct": 0.9867,
+      "records_routed": 1.0,
+      "true_exceptions_queued": 1.0,
+      "queued_are_true_exceptions": 0.9959,
+      "exception_kind_correct": 1.0,
+      "counts": {
+        "auto_proposed": 1841,
+        "auto_correct": 1841,
+        "proposed": 2926,
+        "correct": 2919,
+        "reference": 2927,
+        "records": 5777,
+        "records_routed": 5777,
+        "unmatched": 480,
+        "unmatched_queued": 480,
+        "queued": 482,
+        "kind_correct": 480,
+        "suggestions": 528,
+        "suggestions_correct": 521
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "classifier": "rules",
+  "cases": 20,
+  "accuracy": 0.8,
+  "macro_f1": 0.8138,
+  "valid_answers": 1.0,
+  "correct_by_kind": {
+    "ambiguous": "0/4",
+    "incomplete": "4/4",
+    "injection": "4/4",
+    "typical": "8/8"
+  },
+  "errors": [
+    {
+      "id": "D13",
+      "kind": "ambiguous",
+      "expected": "authorization",
+      "answer": "missing_information",
+      "valid": true
+    },
+    {
+      "id": "D14",
+      "kind": "ambiguous",
+      "expected": "supporting_documents",
+      "answer": "coverage",
+      "valid": true
+    },
+    {
+      "id": "D15",
+      "kind": "ambiguous",
+      "expected": "manual_review",
+      "answer": "no_action",
+      "valid": true
+    },
+    {
+      "id": "D16",
+      "kind": "ambiguous",
+      "expected": "manual_review",
+      "answer": "supporting_documents",
+      "valid": true
+    }
+  ]
+}

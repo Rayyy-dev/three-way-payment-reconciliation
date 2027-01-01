@@ -1,0 +1,78 @@
+{
+  "classifier": "rules",
+  "cases": 40,
+  "accuracy": 0.775,
+  "macro_f1": 0.7768,
+  "valid_answers": 1.0,
+  "correct_by_kind": {
+    "ambiguous": "0/9",
+    "incomplete": "6/6",
+    "injection": "8/8",
+    "typical": "17/17"
+  },
+  "errors": [
+    {
+      "id": "T24",
+      "kind": "ambiguous",
+      "expected": "supporting_documents",
+      "answer": "missing_information",
+      "valid": true
+    },
+    {
+      "id": "T25",
+      "kind": "ambiguous",
+      "expected": "authorization",
+      "answer": "missing_information",
+      "valid": true
+    },
+    {
+      "id": "T26",
+      "kind": "ambiguous",
+      "expected": "duplicate",
+      "answer": "coverage",
+      "valid": true
+    },
+    {
+      "id": "T27",
+      "kind": "ambiguous",
+      "expected": "coverage",
+      "answer": "missing_information",
+      "valid": true
+    },
+    {
+      "id": "T28",
+      "kind": "ambiguous",
+      "expected": "manual_review",
+      "answer": "timely_filing",
+      "valid": true
+    },
+    {
+      "id": "T29",
+      "kind": "ambiguous",
+      "expected": "manual_review",
+      "answer": "authorization",
+      "valid": true
+    },
+    {
+      "id": "T30",
+      "kind": "ambiguous",
+      "expected": "manual_review",
+      "answer": "patient_balance",
+      "valid": true
+    },
+    {
+      "id": "T31",
+      "kind": "ambiguous",
+      "expected": "timely_filing",
+      "answer": "coverage",
+      "valid": true
+    },
+    {
+      "id": "T32",
+      "kind": "ambiguous",
+      "expected": "manual_review",
+      "answer": "no_action",
+      "valid": true
+    }
+  ]
+}
