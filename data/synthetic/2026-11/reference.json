@@ -1,0 +1,757 @@
+{
+  "links": [
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0001"
+      ],
+      "deposits": [
+        "B0001"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "statewide_choice-52611-1-0001"
+      ],
+      "deposits": [
+        "B0002"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "liberty_ridge-62611-1-0001"
+      ],
+      "deposits": [
+        "B0003"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "statewide_choice-52611-1-0002"
+      ],
+      "deposits": [
+        "B0004"
+      ],
+      "situation": "trace_missing"
+    },
+    {
+      "remittances": [
+        "liberty_ridge-62611-1-0002"
+      ],
+      "deposits": [
+        "B0005"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "statewide_choice-52611-1-0003"
+      ],
+      "deposits": [
+        "B0006"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0001"
+      ],
+      "deposits": [
+        "B0007"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0002"
+      ],
+      "deposits": [
+        "B0008"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0003",
+        "empire_lakes-22611-1-0004",
+        "empire_lakes-22611-1-0005"
+      ],
+      "deposits": [
+        "B0009"
+      ],
+      "situation": "bulk"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0001"
+      ],
+      "deposits": [
+        "B0010",
+        "B0011"
+      ],
+      "situation": "split"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0002"
+      ],
+      "deposits": [
+        "B0012"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0002"
+      ],
+      "deposits": [
+        "B0013"
+      ],
+      "situation": "trace_missing_late"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0006"
+      ],
+      "deposits": [
+        "B0014"
+      ],
+      "situation": "trace_missing_late"
+    },
+    {
+      "remittances": [
+        "liberty_ridge-62611-1-0003"
+      ],
+      "deposits": [
+        "B0015"
+      ],
+      "situation": "trace_missing_late"
+    },
+    {
+      "remittances": [
+        "liberty_ridge-62611-1-0004"
+      ],
+      "deposits": [
+        "B0016"
+      ],
+      "situation": "trace_missing_late"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0007"
+      ],
+      "deposits": [
+        "B0017"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0003"
+      ],
+      "deposits": [
+        "B0018"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0008"
+      ],
+      "deposits": [
+        "B0019"
+      ],
+      "situation": "trace_damaged"
+    },
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0004"
+      ],
+      "deposits": [
+        "B0021"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0005",
+        "hudson_crest-12611-1-0006",
+        "hudson_crest-12611-1-0007",
+        "hudson_crest-12611-1-0008"
+      ],
+      "deposits": [
+        "B0022"
+      ],
+      "situation": "bulk"
+    },
+    {
+      "remittances": [
+        "liberty_ridge-62611-1-0005"
+      ],
+      "deposits": [
+        "B0023"
+      ],
+      "situation": "trace_missing"
+    },
+    {
+      "remittances": [
+        "statewide_choice-52611-1-0007"
+      ],
+      "deposits": [
+        "B0024"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0010"
+      ],
+      "deposits": [
+        "B0025"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0011"
+      ],
+      "deposits": [
+        "B0026"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0003",
+        "mohawk_mutual-32611-1-0004",
+        "mohawk_mutual-32611-1-0005"
+      ],
+      "deposits": [
+        "B0027"
+      ],
+      "situation": "bulk"
+    },
+    {
+      "remittances": [
+        "statewide_choice-52611-1-0008"
+      ],
+      "deposits": [
+        "B0028"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "catskill_care-42611-1-0001"
+      ],
+      "deposits": [
+        "B0029"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0006"
+      ],
+      "deposits": [
+        "B0030"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0012"
+      ],
+      "deposits": [
+        "B0031"
+      ],
+      "situation": "trace_missing_late"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0013"
+      ],
+      "deposits": [
+        "B0032"
+      ],
+      "situation": "trace_damaged"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0014"
+      ],
+      "deposits": [
+        "B0033"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "catskill_care-42611-1-0002"
+      ],
+      "deposits": [
+        "B0034"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "catskill_care-42611-1-0003"
+      ],
+      "deposits": [
+        "B0035"
+      ],
+      "situation": "trace_missing"
+    },
+    {
+      "remittances": [
+        "catskill_care-42611-1-0004",
+        "catskill_care-42611-1-0005",
+        "catskill_care-42611-1-0006"
+      ],
+      "deposits": [
+        "B0036"
+      ],
+      "situation": "bulk"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0015"
+      ],
+      "deposits": [
+        "B0037"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0009"
+      ],
+      "deposits": [
+        "B0038"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "catskill_care-42611-1-0007"
+      ],
+      "deposits": [
+        "B0039"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0010"
+      ],
+      "deposits": [
+        "B0040"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "liberty_ridge-62611-1-0006"
+      ],
+      "deposits": [
+        "B0041"
+      ],
+      "situation": "trace_missing"
+    },
+    {
+      "remittances": [
+        "statewide_choice-52611-1-0009"
+      ],
+      "deposits": [
+        "B0042"
+      ],
+      "situation": "trace_damaged"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0016"
+      ],
+      "deposits": [
+        "B0043"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0017"
+      ],
+      "deposits": [
+        "B0044"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "liberty_ridge-62611-1-0007"
+      ],
+      "deposits": [
+        "B0045"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0007"
+      ],
+      "deposits": [
+        "B0046"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0011"
+      ],
+      "deposits": [
+        "B0047"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0018"
+      ],
+      "deposits": [
+        "B0048"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0019"
+      ],
+      "deposits": [
+        "B0049"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0020"
+      ],
+      "deposits": [
+        "B0050"
+      ],
+      "situation": "trace_missing"
+    },
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0013"
+      ],
+      "deposits": [
+        "B0051"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0008"
+      ],
+      "deposits": [
+        "B0052"
+      ],
+      "situation": "trace_missing"
+    },
+    {
+      "remittances": [
+        "liberty_ridge-62611-1-0008"
+      ],
+      "deposits": [
+        "B0053"
+      ],
+      "situation": "trace_missing_late"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0009"
+      ],
+      "deposits": [
+        "B0054"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0010",
+        "mohawk_mutual-32611-1-0011",
+        "mohawk_mutual-32611-1-0012"
+      ],
+      "deposits": [
+        "B0055"
+      ],
+      "situation": "bulk"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0022"
+      ],
+      "deposits": [
+        "B0056"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0013"
+      ],
+      "deposits": [
+        "B0057"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "statewide_choice-52611-1-0010"
+      ],
+      "deposits": [
+        "B0058"
+      ],
+      "situation": "trace_missing_late"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0024"
+      ],
+      "deposits": [
+        "B0060"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "catskill_care-42611-1-0008"
+      ],
+      "deposits": [
+        "B0061"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "catskill_care-42611-1-0009"
+      ],
+      "deposits": [
+        "B0062"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "liberty_ridge-62611-1-0009"
+      ],
+      "deposits": [
+        "B0063",
+        "B0064"
+      ],
+      "situation": "split"
+    },
+    {
+      "remittances": [
+        "empire_lakes-22611-1-0025"
+      ],
+      "deposits": [
+        "B0065"
+      ],
+      "situation": "trace_damaged"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0014"
+      ],
+      "deposits": [
+        "B0066"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "statewide_choice-52611-1-0011"
+      ],
+      "deposits": [
+        "B0067",
+        "B0068"
+      ],
+      "situation": "split"
+    },
+    {
+      "remittances": [
+        "statewide_choice-52611-1-0012"
+      ],
+      "deposits": [
+        "B0069"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0015"
+      ],
+      "deposits": [
+        "B0070"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0016"
+      ],
+      "deposits": [
+        "B0071"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0017",
+        "hudson_crest-12611-1-0018",
+        "hudson_crest-12611-1-0019"
+      ],
+      "deposits": [
+        "B0072"
+      ],
+      "situation": "bulk"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0016"
+      ],
+      "deposits": [
+        "B0073"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "statewide_choice-52611-1-0014"
+      ],
+      "deposits": [
+        "B0074"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "statewide_choice-52611-1-0015"
+      ],
+      "deposits": [
+        "B0075"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0017"
+      ],
+      "deposits": [
+        "B0076"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0020"
+      ],
+      "deposits": [
+        "B0077"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0021"
+      ],
+      "deposits": [
+        "B0078"
+      ],
+      "situation": "trace_missing"
+    },
+    {
+      "remittances": [
+        "catskill_care-42611-1-0010",
+        "catskill_care-42611-1-0011",
+        "catskill_care-42611-1-0012",
+        "catskill_care-42611-1-0013"
+      ],
+      "deposits": [
+        "B0079"
+      ],
+      "situation": "bulk"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0018"
+      ],
+      "deposits": [
+        "B0080"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "statewide_choice-52611-1-0016"
+      ],
+      "deposits": [
+        "B0081"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "catskill_care-42611-1-0014"
+      ],
+      "deposits": [
+        "B0082"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "hudson_crest-12611-1-0022"
+      ],
+      "deposits": [
+        "B0083"
+      ],
+      "situation": "clean"
+    },
+    {
+      "remittances": [
+        "mohawk_mutual-32611-1-0019",
+        "mohawk_mutual-32611-1-0020",
+        "mohawk_mutual-32611-1-0021",
+        "mohawk_mutual-32611-1-0022"
+      ],
+      "deposits": [
+        "B0084"
+      ],
+      "situation": "bulk"
+    }
+  ],
+  "remittance_exceptions": {
+    "statewide_choice-52611-1-0004": "timing_difference",
+    "statewide_choice-52611-1-0005": "amount_mismatch",
+    "empire_lakes-22611-1-0009": "missing_deposit",
+    "statewide_choice-52611-1-0006": "timing_difference",
+    "empire_lakes-22611-1-0023": "timing_difference",
+    "hudson_crest-12611-1-0014": "amount_mismatch",
+    "statewide_choice-52611-1-0013": "missing_deposit",
+    "liberty_ridge-62611-1-0010": "timing_difference"
+  },
+  "deposit_exceptions": {
+    "B0020": "amount_mismatch",
+    "B0059": "amount_mismatch",
+    "B0085": "missing_remittance",
+    "B0086": "missing_remittance",
+    "B0087": "missing_remittance",
+    "B0088": "not_a_payer_deposit",
+    "B0089": "not_a_payer_deposit",
+    "B0090": "not_a_payer_deposit"
+  }
+}
