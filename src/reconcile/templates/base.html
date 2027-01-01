@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} {{ period }}</title>
+<style>
+  :root { --ink: #1d2733; --muted: #5b6876; --line: #d9dfe5; --accent: #0b5f6b; --soft: #f4f7f8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { border-bottom: 1px solid var(--line); background: var(--soft); }
+  header div, main { max-width: 1120px; margin: 0 auto; padding: 14px 20px; }
+  header div { display: flex; flex-wrap: wrap; gap: 20px; align-items: baseline; }
+  header strong { margin-right: auto; }
+  a { color: var(--accent); }
+  h1 { font-size: 24px; margin: 16px 0 4px; }
+  h2 { font-size: 18px; margin: 34px 0 6px; }
+  p { margin: 4px 0 12px; color: var(--muted); max-width: 75ch; }
+  .totals { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 18px 0; }
+  .totals dt { color: var(--muted); font-size: 13px; }
+  .totals dd { margin: 0; font-size: 21px; font-variant-numeric: tabular-nums; }
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.number + td, th.number + th { padding-left: 16px; }
+  tfoot td { font-weight: 600; }
+  form { display: flex; gap: 6px; margin: 0; }
+  button { padding: 5px 11px; border: 1px solid var(--accent); border-radius: 4px; background: #fff; color: var(--accent); font: inherit; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input { min-width: 150px; padding: 5px 8px; border: 1px solid #8a96a3; border-radius: 4px; font: inherit; }
+  @media print { header { display: none; } }
+</style>
+</head>
+<body>
+<header><div>
+  <strong>Payment reconciliation {{ period }}</strong>
+  <a href="{{ url_for('review') }}">Review</a>
+  <a href="{{ url_for('invoice') }}">Invoice</a>
+  <a href="{{ url_for('log') }}">Audit log</a>
+</div></header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

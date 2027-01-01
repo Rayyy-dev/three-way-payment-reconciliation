@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Review{% endblock %}
+{% block content %}
+<h1>Month review</h1>
+<dl class="totals">
+  <div><dt>Remitted by payers</dt><dd>{{ invoice.remitted|money }}</dd></div>
+  <div><dt>Bank deposits</dt><dd>{{ invoice.deposited|money }}</dd></div>
+  <div><dt>Matched and accepted</dt><dd>{{ invoice.collected|money }}</dd></div>
+  <div><dt>Awaiting confirmation</dt><dd>{{ invoice.awaiting_confirmation|money }}</dd></div>
+  <div><dt>Unexplained</dt><dd>{{ invoice.unexplained|money }}</dd></div>
+</dl>
+
+<h2 id="suggestions">Suggested matches ({{ suggestions|length }})</h2>
+<p>{{ accepted }} links are accepted. These need your decision, least certain first.</p>
+{% if suggestions %}
+<div class="table"><table>
+  <thead><tr><th>Remittances</th><th>Deposits</th><th class="number">Confidence</th><th>Why</th><th>Decision</th></tr></thead>
+  <tbody>
+  {% for link_id, link in suggestions.items() %}
+  <tr>
+    <td>{% for key in link.remit_ids %}{% set r = remittances[key] %}{{ r.payer|words }}, {{ r.paid_on }}, {{ r.amount|money }}<br>{% endfor %}</td>
+    <td>{% for key in link.deposit_ids %}{% set d = deposits[key] %}{{ d.deposit_id }}, {{ d.posted_on }}, {{ d.amount|money }}<br>{% endfor %}</td>
+    <td class="number">{{ "%.0f"|format(link.confidence * 100) }}%</td>
+    <td>{{ link.explanation }}</td>
+    <td><form method="post" action="{{ url_for('decide', link_id=link_id) }}">
+      <input type="hidden" name="token" value="{{ token }}">
+      <button class="primary" name="decision" value="confirm">Confirm</button>
+      <button name="decision" value="reject">Reject</button>
+    </form></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<p>Nothing is waiting for a decision.</p>{% endif %}
+
+<h2 id="exceptions">Exceptions ({{ exceptions|length }})</h2>
+<p>These records have no accepted match and stay out of the fee.</p>
+<div class="table"><table>
+  <thead><tr><th>Kind</th><th>Record</th><th class="number">Amount</th><th>Reason</th><th>Note</th></tr></thead>
+  <tbody>
+  {% for item in exceptions %}
+  {% set record = remittances[item.record_id] if item.side == "remittance" else deposits[item.record_id] %}
+  <tr>
+    <td>{{ item.kind|words }}</td>
+    <td>{{ item.side }} {{ item.record_id }}<br>{{ (record.payer or record.description)|words }}</td>
+    <td class="number">{{ record.amount|money }}</td>
+    <td>{{ item.explanation }}</td>
+    <td><form method="post" action="{{ url_for('note', side=item.side, record_id=item.record_id) }}">
+      <input type="hidden" name="token" value="{{ token }}">
+      <input name="note" maxlength="500" value="{{ item.note }}" aria-label="Note for {{ item.side }} {{ item.record_id }}">
+      <button>Save</button>
+    </form></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+<h2 id="follow-up">Claims to follow up ({{ follow_ups|length }})</h2>
+<div class="table"><table>
+  <thead><tr><th>Category</th><th>Claim</th><th>Codes</th><th class="number">Amount</th><th>Why</th></tr></thead>
+  <tbody>
+  {% for item in follow_ups %}
+  <tr>
+    <td>{{ item.category|words }}</td><td>{{ item.claim_id }}</td>
+    <td>{{ item.group_code }} {{ item.reason_code }} {{ item.remark_codes }}</td>
+    <td class="number">{{ item.amount|money }}</td><td>{{ item.detail }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% set unpaid = remittances.values()|selectattr("amount", "equalto", 0)|list %}
+{% if unpaid %}
+<h2>Remittances without a payment ({{ unpaid|length }})</h2>
+<p>The payer paid nothing, so no deposit is expected.</p>
+<ul>{% for r in unpaid %}<li>{{ r.payer|words }}, {{ r.paid_on }}, {{ r.remit_id }}</li>{% endfor %}</ul>
+{% endif %}
+{% set warned = remittances.values()|selectattr("warnings")|list %}
+{% if warned %}
+<h2>Remittances that do not balance ({{ warned|length }})</h2>
+<ul>{% for r in warned %}<li>{{ r.remit_id }}: {{ r.warnings|join("; ") }}</li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

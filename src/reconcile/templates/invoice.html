@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Invoice{% endblock %}
+{% block content %}
+<h1>Billing service invoice</h1>
+<p>Period {{ period }}. The fee is based on the date a payment reached the bank account.
+{% if invoice.awaiting_confirmation %}Draft: {{ invoice.awaiting_confirmation|money }} still awaits confirmation.{% endif %}</p>
+<dl class="totals">
+  <div><dt>Collected</dt><dd>{{ invoice.collected|money }}</dd></div>
+  <div><dt>Fee rate</dt><dd>{{ invoice.fee_rate }}%</dd></div>
+  <div><dt>Fee due</dt><dd>{{ invoice.fee|money }}</dd></div>
+</dl>
+
+<h2>Reconciliation with the bank statement</h2>
+<div class="table"><table>
+  <tbody>
+  <tr><td>All deposits on the bank statement</td><td class="number">{{ invoice.deposited|money }}</td></tr>
+  {% for kind, amount in invoice.open_deposits.items() %}
+  <tr><td>Less: {{ kind|words }}</td><td class="number">{{ (-amount)|money }}</td></tr>
+  {% endfor %}
+  {% if invoice.awaiting_confirmation %}<tr><td>Less: awaiting confirmation</td><td class="number">{{ (-invoice.awaiting_confirmation)|money }}</td></tr>{% endif %}
+  </tbody>
+  <tfoot><tr><td>Collected, as invoiced</td><td class="number">{{ invoice.collected|money }}</td></tr></tfoot>
+</table></div>
+
+<h2>Remittances not invoiced this month</h2>
+<div class="table"><table>
+  <tbody>
+  {% for kind, amount in invoice.open_remittances.items() %}
+  <tr><td>{{ kind|words }}</td><td class="number">{{ amount|money }}</td></tr>
+  {% else %}<tr><td>None</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+<h2>Deposits included</h2>
+<div class="table"><table>
+  <thead><tr><th>Date</th><th>Payer</th><th>Deposit</th><th>Remittances</th><th class="number">Amount</th></tr></thead>
+  <tbody>
+  {% for line in invoice.lines %}
+  <tr><td>{{ line.posted_on }}</td><td>{{ line.payer|words }}</td><td>{{ line.deposit_id }}</td><td>{{ line.remittances }}</td><td class="number">{{ line.amount|money }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}
