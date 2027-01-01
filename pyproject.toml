@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "three-way-payment-reconciliation"
+version = "0.1.0"
+description = "Reconciles payer remittances, bank deposits and monthly billing invoices"
+requires-python = ">=3.11"
+dependencies = ["flask>=3.0"]
+
+[project.scripts]
+reconcile = "reconcile.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+reconcile = ["templates/*.html"]

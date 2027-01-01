@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.venv/
+work/
+
+# Real remittances, bank exports and the pseudonymisation key never enter the repository.
+private/
+*.[dD][aA][tT]
+*.835
+bank.csv
+!data/synthetic/**/*.835
+!data/synthetic/**/bank.csv
