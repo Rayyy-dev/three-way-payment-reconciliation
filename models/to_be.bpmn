@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="definitions_to_be" targetNamespace="http://northline.example/bpmn">
+  <bpmn:collaboration id="to_be" name="To-Be month-end reconciliation and invoicing">
+    <bpmn:participant id="payers" name="Payers" />
+    <bpmn:participant id="provider" name="Billing provider" processRef="process_provider" />
+    <bpmn:participant id="client" name="Client" processRef="process_client" />
+    <bpmn:messageFlow id="remittance" name="Remittance advice (ERA)" sourceRef="payers" targetRef="collect" />
+    <bpmn:messageFlow id="deposit" name="Payment (EFT)" sourceRef="payers" targetRef="client" />
+    <bpmn:messageFlow id="bank_export" name="Bank deposits" sourceRef="send_bank" targetRef="collect" />
+    <bpmn:messageFlow id="invoice" name="Invoice, report" sourceRef="send_invoice" targetRef="invoice_in" />
+    <bpmn:messageFlow id="client_reply" name="Reply" sourceRef="answer" targetRef="reply" />
+    <bpmn:messageFlow id="explanation" name="Explanation" sourceRef="explain" targetRef="explanation_in" />
+  </bpmn:collaboration>
+  <bpmn:process id="process_provider" name="Billing provider" isExecutable="false">
+    <bpmn:laneSet id="lanes_provider">
+      <bpmn:lane id="system" name="Reconciliation system">
+        <bpmn:flowNodeRef>read</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>files_valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>match</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>sort</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>open_suggestions</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>calculate</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="contractor" name="Billing contractor">
+        <bpmn:flowNodeRef>month_end</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>collect</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>correct</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>decide</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>follow_up</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>send_invoice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>reply</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>reply_kind</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>accepted</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>disputed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>explain</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="month_end" name="First working day">
+      <bpmn:outgoing>f_month_end_collect</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="month_end_timer" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="collect" name="Collect files for the month">
+      <bpmn:incoming>f_month_end_collect</bpmn:incoming>
+      <bpmn:outgoing>f_collect_read</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="read" name="Read and check files">
+      <bpmn:incoming>f_collect_read</bpmn:incoming>
+      <bpmn:incoming>f_correct_read</bpmn:incoming>
+      <bpmn:outgoing>f_read_files_valid</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="files_valid" name="Files valid?">
+      <bpmn:incoming>f_read_files_valid</bpmn:incoming>
+      <bpmn:outgoing>f_files_valid_match</bpmn:outgoing>
+      <bpmn:outgoing>f_files_valid_correct</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="correct" name="Correct or request files">
+      <bpmn:incoming>f_files_valid_correct</bpmn:incoming>
+      <bpmn:outgoing>f_correct_read</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="match" name="Match and queue exceptions">
+      <bpmn:incoming>f_files_valid_match</bpmn:incoming>
+      <bpmn:outgoing>f_match_sort</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="sort" name="Sort claim adjustments">
+      <bpmn:incoming>f_match_sort</bpmn:incoming>
+      <bpmn:outgoing>f_sort_open_suggestions</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="open_suggestions" name="Suggestions?">
+      <bpmn:incoming>f_sort_open_suggestions</bpmn:incoming>
+      <bpmn:outgoing>f_open_suggestions_decide</bpmn:outgoing>
+      <bpmn:outgoing>f_open_suggestions_follow_up</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="decide" name="Review each suggestion">
+      <bpmn:incoming>f_open_suggestions_decide</bpmn:incoming>
+      <bpmn:outgoing>f_decide_follow_up</bpmn:outgoing>
+      <bpmn:standardLoopCharacteristics id="decide_loop" />
+    </bpmn:userTask>
+    <bpmn:userTask id="follow_up" name="Follow up exceptions">
+      <bpmn:incoming>f_open_suggestions_follow_up</bpmn:incoming>
+      <bpmn:incoming>f_decide_follow_up</bpmn:incoming>
+      <bpmn:outgoing>f_follow_up_calculate</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="calculate" name="Calculate fee and report">
+      <bpmn:incoming>f_follow_up_calculate</bpmn:incoming>
+      <bpmn:outgoing>f_calculate_send_invoice</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="send_invoice" name="Check and send invoice">
+      <bpmn:incoming>f_calculate_send_invoice</bpmn:incoming>
+      <bpmn:outgoing>f_send_invoice_reply</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="reply" name="Client reply">
+      <bpmn:incoming>f_send_invoice_reply</bpmn:incoming>
+      <bpmn:incoming>f_explain_reply</bpmn:incoming>
+      <bpmn:outgoing>f_reply_reply_kind</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="reply_message" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="reply_kind" name="Reply?">
+      <bpmn:incoming>f_reply_reply_kind</bpmn:incoming>
+      <bpmn:outgoing>f_reply_kind_accepted</bpmn:outgoing>
+      <bpmn:outgoing>f_reply_kind_disputed</bpmn:outgoing>
+      <bpmn:outgoing>f_reply_kind_explain</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="accepted" name="Invoice accepted">
+      <bpmn:incoming>f_reply_kind_accepted</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="disputed" name="Invoice disputed">
+      <bpmn:incoming>f_reply_kind_disputed</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="explain" name="Explain with report">
+      <bpmn:incoming>f_reply_kind_explain</bpmn:incoming>
+      <bpmn:outgoing>f_explain_reply</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sequenceFlow id="f_month_end_collect" sourceRef="month_end" targetRef="collect" />
+    <bpmn:sequenceFlow id="f_collect_read" sourceRef="collect" targetRef="read" />
+    <bpmn:sequenceFlow id="f_read_files_valid" sourceRef="read" targetRef="files_valid" />
+    <bpmn:sequenceFlow id="f_files_valid_match" sourceRef="files_valid" targetRef="match" name="yes" />
+    <bpmn:sequenceFlow id="f_files_valid_correct" sourceRef="files_valid" targetRef="correct" name="no" />
+    <bpmn:sequenceFlow id="f_correct_read" sourceRef="correct" targetRef="read" />
+    <bpmn:sequenceFlow id="f_match_sort" sourceRef="match" targetRef="sort" />
+    <bpmn:sequenceFlow id="f_sort_open_suggestions" sourceRef="sort" targetRef="open_suggestions" />
+    <bpmn:sequenceFlow id="f_open_suggestions_decide" sourceRef="open_suggestions" targetRef="decide" name="yes" />
+    <bpmn:sequenceFlow id="f_open_suggestions_follow_up" sourceRef="open_suggestions" targetRef="follow_up" name="no" />
+    <bpmn:sequenceFlow id="f_decide_follow_up" sourceRef="decide" targetRef="follow_up" />
+    <bpmn:sequenceFlow id="f_follow_up_calculate" sourceRef="follow_up" targetRef="calculate" />
+    <bpmn:sequenceFlow id="f_calculate_send_invoice" sourceRef="calculate" targetRef="send_invoice" />
+    <bpmn:sequenceFlow id="f_send_invoice_reply" sourceRef="send_invoice" targetRef="reply" />
+    <bpmn:sequenceFlow id="f_reply_reply_kind" sourceRef="reply" targetRef="reply_kind" />
+    <bpmn:sequenceFlow id="f_reply_kind_accepted" sourceRef="reply_kind" targetRef="accepted" name="accepted" />
+    <bpmn:sequenceFlow id="f_reply_kind_disputed" sourceRef="reply_kind" targetRef="disputed" name="disputed" />
+    <bpmn:sequenceFlow id="f_reply_kind_explain" sourceRef="reply_kind" targetRef="explain" name="query" />
+    <bpmn:sequenceFlow id="f_explain_reply" sourceRef="explain" targetRef="reply" />
+    <bpmn:textAnnotation id="note_model"><bpmn:text>Rules by default. Optional language model sees codes only.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="a_note_model" sourceRef="sort" targetRef="note_model" />
+    <bpmn:textAnnotation id="note_reject"><bpmn:text>A rejection starts a new search for matches</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="a_note_reject" sourceRef="decide" targetRef="note_reject" />
+    <bpmn:textAnnotation id="note_open"><bpmn:text>Open items stay out of the fee and appear in the report</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="a_note_open" sourceRef="follow_up" targetRef="note_open" />
+  </bpmn:process>
+  <bpmn:process id="process_client" name="Client" isExecutable="false">
+    <bpmn:startEvent id="client_month_end" name="Month ended">
+      <bpmn:outgoing>f_client_month_end_send_bank</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="client_month_end_timer" />
+    </bpmn:startEvent>
+    <bpmn:sendTask id="send_bank" name="Send bank deposit export">
+      <bpmn:incoming>f_client_month_end_send_bank</bpmn:incoming>
+      <bpmn:outgoing>f_send_bank_invoice_in</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="invoice_in" name="Invoice received">
+      <bpmn:incoming>f_send_bank_invoice_in</bpmn:incoming>
+      <bpmn:outgoing>f_invoice_in_compare</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="invoice_in_message" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="compare" name="Compare with bank statement">
+      <bpmn:incoming>f_invoice_in_compare</bpmn:incoming>
+      <bpmn:incoming>f_explanation_in_compare</bpmn:incoming>
+      <bpmn:outgoing>f_compare_answer</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="answer" name="Accept, query or dispute invoice">
+      <bpmn:incoming>f_compare_answer</bpmn:incoming>
+      <bpmn:outgoing>f_answer_query_sent</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:exclusiveGateway id="query_sent" name="Query sent?">
+      <bpmn:incoming>f_answer_query_sent</bpmn:incoming>
+      <bpmn:outgoing>f_query_sent_closed</bpmn:outgoing>
+      <bpmn:outgoing>f_query_sent_explanation_in</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="closed" name="Invoice closed">
+      <bpmn:incoming>f_query_sent_closed</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="explanation_in" name="Explanation received">
+      <bpmn:incoming>f_query_sent_explanation_in</bpmn:incoming>
+      <bpmn:outgoing>f_explanation_in_compare</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="explanation_in_message" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="f_client_month_end_send_bank" sourceRef="client_month_end" targetRef="send_bank" />
+    <bpmn:sequenceFlow id="f_send_bank_invoice_in" sourceRef="send_bank" targetRef="invoice_in" />
+    <bpmn:sequenceFlow id="f_invoice_in_compare" sourceRef="invoice_in" targetRef="compare" />
+    <bpmn:sequenceFlow id="f_compare_answer" sourceRef="compare" targetRef="answer" />
+    <bpmn:sequenceFlow id="f_answer_query_sent" sourceRef="answer" targetRef="query_sent" />
+    <bpmn:sequenceFlow id="f_query_sent_closed" sourceRef="query_sent" targetRef="closed" name="no" />
+    <bpmn:sequenceFlow id="f_query_sent_explanation_in" sourceRef="query_sent" targetRef="explanation_in" name="yes" />
+    <bpmn:sequenceFlow id="f_explanation_in_compare" sourceRef="explanation_in" targetRef="compare" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="diagram_to_be">
+    <bpmndi:BPMNPlane id="plane_to_be" bpmnElement="to_be">
+      <bpmndi:BPMNShape id="payers_di" bpmnElement="payers" isHorizontal="true"><dc:Bounds x="20" y="20" width="1410" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="provider_di" bpmnElement="provider" isHorizontal="true"><dc:Bounds x="20" y="120" width="1410" height="475" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="system_di" bpmnElement="system" isHorizontal="true"><dc:Bounds x="50" y="120" width="1380" height="195" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="contractor_di" bpmnElement="contractor" isHorizontal="true"><dc:Bounds x="50" y="315" width="1380" height="280" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="client_di" bpmnElement="client" isHorizontal="true"><dc:Bounds x="20" y="665" width="1410" height="235" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="month_end_di" bpmnElement="month_end"><dc:Bounds x="97" y="392" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="collect_di" bpmnElement="collect"><dc:Bounds x="155" y="370" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="read_di" bpmnElement="read"><dc:Bounds x="300" y="200" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="files_valid_di" bpmnElement="files_valid" isMarkerVisible="true"><dc:Bounds x="430" y="215" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="410" y="190" width="90" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="correct_di" bpmnElement="correct"><dc:Bounds x="400" y="370" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="match_di" bpmnElement="match"><dc:Bounds x="500" y="200" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sort_di" bpmnElement="sort"><dc:Bounds x="640" y="200" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="open_suggestions_di" bpmnElement="open_suggestions" isMarkerVisible="true"><dc:Bounds x="770" y="215" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="750" y="192" width="90" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="decide_di" bpmnElement="decide"><dc:Bounds x="740" y="370" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="follow_up_di" bpmnElement="follow_up"><dc:Bounds x="880" y="370" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="calculate_di" bpmnElement="calculate"><dc:Bounds x="1015" y="200" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="send_invoice_di" bpmnElement="send_invoice"><dc:Bounds x="1015" y="370" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="reply_di" bpmnElement="reply"><dc:Bounds x="1172" y="392" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1138" y="372" width="62" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="reply_kind_di" bpmnElement="reply_kind" isMarkerVisible="true"><dc:Bounds x="1240" y="385" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1213" y="375" width="46" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="accepted_di" bpmnElement="accepted"><dc:Bounds x="1357" y="392" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1322" y="433" width="90" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="disputed_di" bpmnElement="disputed"><dc:Bounds x="1357" y="322" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1325" y="361" width="90" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="explain_di" bpmnElement="explain"><dc:Bounds x="1210" y="495" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="client_month_end_di" bpmnElement="client_month_end"><dc:Bounds x="97" y="717" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="send_bank_di" bpmnElement="send_bank"><dc:Bounds x="155" y="695" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="invoice_in_di" bpmnElement="invoice_in"><dc:Bounds x="892" y="717" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="compare_di" bpmnElement="compare"><dc:Bounds x="960" y="695" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="answer_di" bpmnElement="answer"><dc:Bounds x="1135" y="695" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="query_sent_di" bpmnElement="query_sent" isMarkerVisible="true"><dc:Bounds x="1295" y="710" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1285" y="691" width="70" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="closed_di" bpmnElement="closed"><dc:Bounds x="1377" y="717" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1342" y="757" width="90" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="explanation_in_di" bpmnElement="explanation_in"><dc:Bounds x="1247" y="827" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1230" y="866" width="70" height="30" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="note_model_di" bpmnElement="note_model"><dc:Bounds x="590" y="124" width="260" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="note_reject_di" bpmnElement="note_reject"><dc:Bounds x="720" y="490" width="150" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="note_open_di" bpmnElement="note_open"><dc:Bounds x="890" y="490" width="160" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f_month_end_collect_di" bpmnElement="f_month_end_collect"><di:waypoint x="133" y="410" /><di:waypoint x="155" y="410" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_collect_read_di" bpmnElement="f_collect_read"><di:waypoint x="265" y="410" /><di:waypoint x="282" y="410" /><di:waypoint x="282" y="240" /><di:waypoint x="300" y="240" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_read_files_valid_di" bpmnElement="f_read_files_valid"><di:waypoint x="410" y="240" /><di:waypoint x="430" y="240" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_files_valid_match_di" bpmnElement="f_files_valid_match"><di:waypoint x="480" y="240" /><di:waypoint x="500" y="240" /><bpmndi:BPMNLabel><dc:Bounds x="478" y="218" width="20" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_files_valid_correct_di" bpmnElement="f_files_valid_correct"><di:waypoint x="455" y="265" /><di:waypoint x="455" y="370" /><bpmndi:BPMNLabel><dc:Bounds x="462" y="275" width="18" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_correct_read_di" bpmnElement="f_correct_read"><di:waypoint x="400" y="410" /><di:waypoint x="355" y="410" /><di:waypoint x="355" y="280" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_match_sort_di" bpmnElement="f_match_sort"><di:waypoint x="610" y="240" /><di:waypoint x="640" y="240" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_sort_open_suggestions_di" bpmnElement="f_sort_open_suggestions"><di:waypoint x="750" y="240" /><di:waypoint x="770" y="240" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_open_suggestions_decide_di" bpmnElement="f_open_suggestions_decide"><di:waypoint x="795" y="265" /><di:waypoint x="795" y="370" /><bpmndi:BPMNLabel><dc:Bounds x="802" y="275" width="24" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_open_suggestions_follow_up_di" bpmnElement="f_open_suggestions_follow_up"><di:waypoint x="820" y="240" /><di:waypoint x="935" y="240" /><di:waypoint x="935" y="370" /><bpmndi:BPMNLabel><dc:Bounds x="830" y="221" width="18" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_decide_follow_up_di" bpmnElement="f_decide_follow_up"><di:waypoint x="850" y="410" /><di:waypoint x="880" y="410" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_follow_up_calculate_di" bpmnElement="f_follow_up_calculate"><di:waypoint x="990" y="410" /><di:waypoint x="1002" y="410" /><di:waypoint x="1002" y="240" /><di:waypoint x="1015" y="240" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_calculate_send_invoice_di" bpmnElement="f_calculate_send_invoice"><di:waypoint x="1070" y="280" /><di:waypoint x="1070" y="370" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_send_invoice_reply_di" bpmnElement="f_send_invoice_reply"><di:waypoint x="1125" y="410" /><di:waypoint x="1172" y="410" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_reply_reply_kind_di" bpmnElement="f_reply_reply_kind"><di:waypoint x="1208" y="410" /><di:waypoint x="1240" y="410" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_reply_kind_accepted_di" bpmnElement="f_reply_kind_accepted"><di:waypoint x="1290" y="410" /><di:waypoint x="1357" y="410" /><bpmndi:BPMNLabel><dc:Bounds x="1294" y="412" width="52" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_reply_kind_disputed_di" bpmnElement="f_reply_kind_disputed"><di:waypoint x="1265" y="385" /><di:waypoint x="1265" y="340" /><di:waypoint x="1357" y="340" /><bpmndi:BPMNLabel><dc:Bounds x="1272" y="322" width="52" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_reply_kind_explain_di" bpmnElement="f_reply_kind_explain"><di:waypoint x="1265" y="435" /><di:waypoint x="1265" y="495" /><bpmndi:BPMNLabel><dc:Bounds x="1226" y="458" width="36" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_explain_reply_di" bpmnElement="f_explain_reply"><di:waypoint x="1210" y="535" /><di:waypoint x="1148" y="535" /><di:waypoint x="1148" y="410" /><di:waypoint x="1172" y="410" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_client_month_end_send_bank_di" bpmnElement="f_client_month_end_send_bank"><di:waypoint x="133" y="735" /><di:waypoint x="155" y="735" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_send_bank_invoice_in_di" bpmnElement="f_send_bank_invoice_in"><di:waypoint x="265" y="735" /><di:waypoint x="892" y="735" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_invoice_in_compare_di" bpmnElement="f_invoice_in_compare"><di:waypoint x="928" y="735" /><di:waypoint x="960" y="735" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_compare_answer_di" bpmnElement="f_compare_answer"><di:waypoint x="1070" y="735" /><di:waypoint x="1135" y="735" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_answer_query_sent_di" bpmnElement="f_answer_query_sent"><di:waypoint x="1245" y="735" /><di:waypoint x="1295" y="735" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_query_sent_closed_di" bpmnElement="f_query_sent_closed"><di:waypoint x="1345" y="735" /><di:waypoint x="1377" y="735" /><bpmndi:BPMNLabel><dc:Bounds x="1350" y="716" width="18" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_query_sent_explanation_in_di" bpmnElement="f_query_sent_explanation_in"><di:waypoint x="1320" y="760" /><di:waypoint x="1320" y="845" /><di:waypoint x="1283" y="845" /><bpmndi:BPMNLabel><dc:Bounds x="1326" y="770" width="24" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_explanation_in_compare_di" bpmnElement="f_explanation_in_compare"><di:waypoint x="1247" y="845" /><di:waypoint x="1015" y="845" /><di:waypoint x="1015" y="775" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="remittance_di" bpmnElement="remittance"><di:waypoint x="190" y="70" /><di:waypoint x="190" y="370" /><bpmndi:BPMNLabel><dc:Bounds x="198" y="82" width="140" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="deposit_di" bpmnElement="deposit"><di:waypoint x="1420" y="70" /><di:waypoint x="1420" y="665" /><bpmndi:BPMNLabel><dc:Bounds x="1328" y="82" width="86" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="bank_export_di" bpmnElement="bank_export"><di:waypoint x="210" y="695" /><di:waypoint x="210" y="450" /><bpmndi:BPMNLabel><dc:Bounds x="216" y="620" width="80" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="invoice_di" bpmnElement="invoice"><di:waypoint x="1070" y="450" /><di:waypoint x="1070" y="628" /><di:waypoint x="910" y="628" /><di:waypoint x="910" y="717" /><bpmndi:BPMNLabel><dc:Bounds x="945" y="604" width="90" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="client_reply_di" bpmnElement="client_reply"><di:waypoint x="1190" y="695" /><di:waypoint x="1190" y="428" /><bpmndi:BPMNLabel><dc:Bounds x="1152" y="620" width="34" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="explanation_di" bpmnElement="explanation"><di:waypoint x="1265" y="575" /><di:waypoint x="1265" y="827" /><bpmndi:BPMNLabel><dc:Bounds x="1272" y="620" width="70" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="a_note_model_di" bpmnElement="a_note_model"><di:waypoint x="695" y="200" /><di:waypoint x="695" y="174" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="a_note_reject_di" bpmnElement="a_note_reject"><di:waypoint x="795" y="450" /><di:waypoint x="795" y="490" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="a_note_open_di" bpmnElement="a_note_open"><di:waypoint x="935" y="450" /><di:waypoint x="935" y="490" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

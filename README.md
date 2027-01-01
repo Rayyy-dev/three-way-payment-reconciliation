@@ -25,6 +25,18 @@ reconcile serve work/2026-11.db
 
 Then open http://127.0.0.1:5000. Tests run with `python -m unittest discover tests`.
 
+## Models
+
+| File in `models/` | Shows |
+|---|---|
+| `as_is.bpmn` | Month-end process before the change, with the waste marked |
+| `to_be.bpmn` | The same process with the prototype |
+| `use_cases.svg` | Who uses the system and for what |
+| `uc01_sequence.svg` | Messages during UC01, reconcile monthly collections |
+| `components.svg` | Parts of the prototype; arrows point to what a part uses |
+
+Each has a PNG copy. The `.bpmn` files open in any BPMN 2.0 editor, for example [bpmn.io](https://demo.bpmn.io).
+
 ## Evaluation
 
 ```
@@ -34,7 +46,7 @@ reconcile evaluate-classifier --split test
 
 Seeds 1 to 10 were used while writing the rules. Seeds 101 to 130 were used for a first evaluation, after which the rules were corrected. Seeds 201 to 230 are the final evaluation. Results are in `results/`.
 
-To test a prompt, set `LLM_API_URL`, `LLM_API_KEY` and `LLM_MODEL` for a service that follows the chat completions format, then add `--prompt prompts/v1.md` or `--prompt prompts/v2.md`.
+To test a prompt, set `LLM_API_URL`, `LLM_API_KEY` and `LLM_MODEL` for a service that follows the chat completions format, then add `--prompt prompts/v1.md` or `--prompt prompts/v2.md`. On a free plan use synthetic cases only, because the provider may keep what it receives.
 
 ## Limits
 

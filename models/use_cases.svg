@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="420" viewBox="0 0 840 420" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#222">
+  <title>Use cases of the reconciliation system</title>
+  <defs>
+    <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10" fill="none" stroke="#222" stroke-width="1.4"/></marker>
+    <marker id="full" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#222"/></marker>
+  </defs>
+  <rect width="840" height="420" fill="#fff"/>
+  <rect x="200" y="20" width="420" height="378" fill="#fff" stroke="#222" stroke-width="1.4"/>
+  <text x="410" y="46.5" text-anchor="middle" font-weight="600">Reconciliation system</text>
+  <path d="M106 215 L300 98" fill="none" stroke="#222" stroke-width="1.3"/>
+  <ellipse cx="410" cy="98" rx="122" ry="33" fill="#fff" stroke="#222" stroke-width="1.4"/>
+  <text x="410" y="94.5" text-anchor="middle">UC01 Reconcile</text>
+  <text x="410" y="110.5" text-anchor="middle">monthly collections</text>
+  <path d="M106 215 L300 180" fill="none" stroke="#222" stroke-width="1.3"/>
+  <ellipse cx="410" cy="180" rx="122" ry="33" fill="#fff" stroke="#222" stroke-width="1.4"/>
+  <text x="410" y="184.5" text-anchor="middle">UC02 Follow up exceptions</text>
+  <path d="M106 215 L300 262" fill="none" stroke="#222" stroke-width="1.3"/>
+  <ellipse cx="410" cy="262" rx="122" ry="33" fill="#fff" stroke="#222" stroke-width="1.4"/>
+  <text x="410" y="266.5" text-anchor="middle">UC03 Check past decisions</text>
+  <path d="M106 215 L300 344" fill="none" stroke="#222" stroke-width="1.3"/>
+  <ellipse cx="410" cy="344" rx="122" ry="33" fill="#fff" stroke="#222" stroke-width="1.4"/>
+  <text x="410" y="340.5" text-anchor="middle">UC04 Remove identifiers</text>
+  <text x="410" y="356.5" text-anchor="middle">from real files</text>
+  <path d="M532 98 L714 98" fill="none" stroke="#222" stroke-width="1.3"/>
+  <text x="667" y="88.5" text-anchor="middle">optional</text>
+  <circle cx="85" cy="194" r="9" fill="#fff" stroke="#222" stroke-width="1.4"/>
+  <path d="M85 203 V228 M69 212 H101 M85 228 L72 246 M85 228 L98 246" fill="none" stroke="#222" stroke-width="1.4"/>
+  <text x="85" y="272.5" text-anchor="middle">Billing contractor</text>
+  <circle cx="740" cy="75" r="9" fill="#fff" stroke="#222" stroke-width="1.4"/>
+  <path d="M740 84 V109 M724 93 H756 M740 109 L727 127 M740 109 L753 127" fill="none" stroke="#222" stroke-width="1.4"/>
+  <text x="740" y="145.5" text-anchor="middle">Language model</text>
+  <text x="740" y="161.5" text-anchor="middle">service</text>
+</svg>
