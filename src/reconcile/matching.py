@@ -6,7 +6,6 @@
 
 Steps 1 and 2 are accepted automatically. Anything left over becomes an exception.
 """
-import re
 from calendar import monthrange
 from collections import Counter, defaultdict
 from collections.abc import Collection
@@ -16,7 +15,7 @@ from difflib import SequenceMatcher
 from itertools import combinations
 
 from .money import to_text
-from .records import Deposit, ExceptionItem, Link, MatchResult, Remittance
+from .records import Deposit, ExceptionItem, Link, MatchResult, Remittance, normalise_trace
 
 
 @dataclass(frozen=True)
@@ -34,10 +33,6 @@ class MatchConfig:
     group_penalty: float = 0.03
     rival_margin: float = 0.05  # a rival this close marks the suggestion as ambiguous
     rival_factor: float = 0.85
-
-
-def normalise_trace(trace: str) -> str:
-    return re.sub(r"[^A-Z0-9]", "", trace.upper()).lstrip("0")
 
 
 @dataclass(frozen=True)

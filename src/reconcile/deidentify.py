@@ -18,9 +18,9 @@ from pathlib import Path
 
 from .bank import COLUMNS, read_rows
 from .edi835 import split_segments
-from .matching import normalise_trace
 from .money import to_cents, to_text
 from .payers import PayerDirectory
+from .records import normalise_trace
 
 CODE = re.compile(r"[A-Z0-9]{0,3}")
 REMARK = re.compile(r"[A-Z]{1,2}[0-9]{1,4}")

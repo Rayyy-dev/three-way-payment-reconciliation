@@ -1,4 +1,5 @@
 """Common schema shared by the parsers, the matching engine and the reports."""
+import re
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -68,3 +69,7 @@ class ExceptionItem:
 class MatchResult:
     links: list[Link]
     exceptions: list[ExceptionItem]
+
+
+def normalise_trace(trace: str) -> str:
+    return re.sub(r"[^A-Z0-9]", "", trace.upper()).lstrip("0")
