@@ -3,6 +3,8 @@ import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError
 
 from reconcile.classification import (
     CATEGORIES, AdjustmentCase, ModelClassifier, RuleClassifier, evaluate, load_cases, parse_answer)
@@ -40,15 +42,18 @@ class ClassificationTest(unittest.TestCase):
         report = evaluate(RuleClassifier(), cases)
         self.assertEqual((report["accuracy"], report["macro_f1"]), (0.5, 0.3333))
 
-    def ask_model(self, reply):
-        """Send one case to a local stand-in service and return its request and the result."""
-        received = {}
+    def ask_model(self, reply, refusals=()):
+        """Send one case to a local stand-in service and return its request and the result.
+
+        The service first answers with each status in `refusals`.
+        """
+        received, statuses = {}, iter([*refusals, 200])
 
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self):
                 received.update(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
-                body = json.dumps(reply).encode()
-                self.send_response(200)
+                body = reply if isinstance(reply, bytes) else json.dumps(reply).encode()
+                self.send_response(next(statuses))
                 self.send_header("Content-Length", str(len(body)))
                 self.end_headers()
                 self.wfile.write(body)
@@ -57,8 +62,9 @@ class ClassificationTest(unittest.TestCase):
                 pass
 
         server = HTTPServer(("127.0.0.1", 0), Handler)
-        threading.Thread(target=server.handle_request, daemon=True).start()
+        threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
         self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
         model = ModelClassifier(ROOT / "prompts/v2.md", f"http://127.0.0.1:{server.server_port}", "key", "test")
         return received, model.classify(AdjustmentCase("CO", "197"))
 
@@ -69,8 +75,18 @@ class ClassificationTest(unittest.TestCase):
         self.assertEqual(json.loads(received["messages"][1]["content"]),
                          {"group_code": "CO", "reason_code": "197", "remark_codes": [], "remark_text": ""})
 
+    def test_waits_when_the_rate_limit_is_reached(self):
+        reply = {"choices": [{"message": {"content": '{"category": "coverage", "justification": "x"}'}}]}
+        with patch("reconcile.classification.time.sleep") as sleep:
+            self.assertEqual(self.ask_model(reply, refusals=(429, 503))[1].category, "coverage")
+            self.assertEqual(sleep.call_count, 2)
+            with self.assertRaises(HTTPError):
+                self.ask_model(reply, refusals=(401,))
+            with self.assertRaises(HTTPError):
+                self.ask_model(reply, refusals=(429,) * 4)
+
     def test_malformed_reply_goes_to_manual_review(self):
-        for reply in ({"error": "busy"}, {"choices": []}, {"choices": [{"message": {"content": None}}]}):
+        for reply in ({"error": "busy"}, {"choices": []}, {"choices": [{"message": {"content": None}}]}, b"<html>"):
             with self.subTest(reply=reply):
                 self.assertEqual(self.ask_model(reply)[1].category, "manual_review")
 

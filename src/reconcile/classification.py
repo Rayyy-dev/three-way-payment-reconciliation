@@ -6,6 +6,8 @@ Any answer that fails validation becomes `manual_review`.
 """
 import json
 import os
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,6 +17,7 @@ CATEGORIES = (
     "authorization", "coverage", "timely_filing", "duplicate", "manual_review",
 )
 FALLBACK = "manual_review"
+RETRY_SECONDS = (5, 20, 60)
 
 REASON_CATEGORY = {
     "45": "no_action", "23": "no_action", "253": "no_action",
@@ -95,12 +98,22 @@ class ModelClassifier:
         request = urllib.request.Request(
             self._url, json.dumps(body).encode(),
             {"Content-Type": "application/json", "Authorization": f"Bearer {self._key}"})
-        with urllib.request.urlopen(request, timeout=self._timeout) as response:
-            reply = json.load(response)
         try:
+            reply = self._send(request)
             return parse_answer(reply["choices"][0]["message"]["content"])
-        except (KeyError, IndexError, TypeError):
+        except (KeyError, IndexError, TypeError, ValueError):
             return Classification(FALLBACK, False, "reply has an unexpected structure")
+
+    def _send(self, request: urllib.request.Request) -> dict:
+        """Wait and try again when the service is busy or its rate limit is reached."""
+        for wait in (*RETRY_SECONDS, None):
+            try:
+                with urllib.request.urlopen(request, timeout=self._timeout) as response:
+                    return json.load(response)
+            except urllib.error.HTTPError as error:
+                if error.code not in (429, 503) or wait is None:
+                    raise
+                time.sleep(wait)
 
 
 def load_cases(path: Path, split: str) -> list[dict]:
